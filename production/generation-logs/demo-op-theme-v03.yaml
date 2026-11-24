@@ -1,0 +1,45 @@
+# Generation log: OP opening titles, theme song, take v03.
+# Every value below was read from AAO output, ffprobe, ffmpeg, librosa or Whisper; nothing is guessed.
+id: demo-op-theme
+version: v03
+status: generated
+piece: production/demo/op-opening-titles.md
+
+tool: Google Flow Music (web, https://www.flowmusic.app/)
+model: null                  # Flow Music does not show a model name in AAO's output
+command: uv run aao web audio flow-music --prompt "<prompt>" --out production/exports/demo-op-theme --json   # run from external/any-agent-orchestrator
+prompt_source: 'production/prompts/op-opening-titles.md, section "demo-op-theme v02 and v03", verbatim'
+flow_music_session: https://www.flowmusic.app/session/1b426706-75e0-43ad-9e99-b0a449edb535
+generation_datetime: "2026-11-24T15:56:18-07:00"   # command started
+
+output:
+  original_filename: "Better Call Sophie.mp3"   # title chosen by Flow Music
+  local_path: production/exports/demo-op-theme/flow-music-audio-f7cf4870a96a/Better Call Sophie.mp3   # gitignored
+  working_copy: production/exports/demo-op-theme/demo-op-theme-v03.mp3   # identical bytes
+  listening_preview: production/exports/demo-op-theme/demo-op-theme-v03-first30s.mp3   # 0-31.5 s, 0.7 s fade out
+  sha256: A390C2043E70C3D1EF29F73CC782206DD53D9BB8284257CEDBCBDA0A41C2660B
+  bytes: 1068632
+  duration_seconds: 65.877
+  integrated_loudness_lufs: -14.7
+  silence_below_minus45db: ["63.13-65.90"]   # ffmpeg silencedetect
+  tempo_bpm: 123.0              # librosa beat_track, first 40 s
+  quiet_gap_after_first_chorus: "about 30.5-31.5 s (RMS drops to -25/-29/-33 dB)"
+
+checks:
+  whisper_small_en:
+    - "0-15.4 s: instrumental intro"
+    - "15.4-30.3 s: the proposed chorus, word for word except 'the crowd's strong'; hook 'Better call Sophie' at 27.4-28.3 s, 'She'll tell you why' at 28.3-30.3 s"
+    - "30.5-31.1 s: 'Ah ha!'"
+    - "45.2-61.4 s: an invented verse ('When the desert gets hot...', '...Sophie knows how to fix everything!')"
+
+agent_review:
+  matches:
+    - The closest match to the proposed lyrics
+    - A 15 s instrumental intro under the silent object shots, the hook near 28 s, and a natural break at about 31 s, so it fits a 30-31 s edit with no fade
+  deviations:
+    - 66 seconds, not 30 (no length control in Flow Music, AAO gap 6)
+    - The invented verse would need review before any 60 s version
+
+showrunner_review:
+  decision: null
+  notes: null

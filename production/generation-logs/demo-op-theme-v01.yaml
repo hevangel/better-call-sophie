@@ -1,0 +1,45 @@
+# Generation log: OP opening titles, theme song, take v01.
+# Every value below was read from AAO output, ffprobe, ffmpeg, librosa or Whisper; nothing is guessed.
+id: demo-op-theme
+version: v01
+status: generated
+piece: production/demo/op-opening-titles.md
+
+tool: Google Flow Music (web, https://www.flowmusic.app/)
+model: null                  # Flow Music does not show a model name in AAO's output
+command: uv run aao web audio flow-music --prompt "<prompt>" --out production/exports/demo-op-theme --json   # run from external/any-agent-orchestrator
+prompt_source: 'production/prompts/op-opening-titles.md, section "demo-op-theme v01", verbatim'
+flow_music_session: https://www.flowmusic.app/session/3122b1f3-9dc7-4842-9f94-a9b2db44579d
+generation_datetime: "2026-11-24T15:54:59-07:00"   # command started
+
+output:
+  original_filename: "Better Call Sophie.mp3"   # title chosen by Flow Music
+  local_path: production/exports/demo-op-theme/flow-music-audio-dc8d17651115/Better Call Sophie.mp3   # gitignored
+  working_copy: production/exports/demo-op-theme/demo-op-theme-v01.mp3   # identical bytes
+  listening_preview: production/exports/demo-op-theme/demo-op-theme-v01-first30s.mp3   # 0-30 s, 1.5 s fade out
+  sha256: B2BC1662DF49C141A8CC6E6E290C657DF0D7D90619D12A5156F2EB8DE4404409
+  bytes: 3277378
+  duration_seconds: 127.317
+  embedded_cover_art: "1408x768 JPEG of a purple rotary phone, off the hook (made by Flow Music)"
+  integrated_loudness_lufs: -15.1
+  silence_below_minus45db: ["124.65-127.40"]   # ffmpeg silencedetect
+  tempo_bpm: 117.5              # librosa beat_track, first 40 s
+
+checks:
+  whisper_small_en:
+    - "2.9-3.8 s: 'The law is not the why' (intro pickup)"
+    - "11.6-27.6 s: the chorus, with 'you have' and 'somebody is' as prompted; hook 'Better call Sophie, she'll tell you why' at 23.5-27.6 s"
+    - "43.9-59.5 s and 91.9-107.4 s: two invented verses"
+    - "the chorus repeats at 59.5-75.7 s and 108.1-123.6 s"
+
+agent_review:
+  matches:
+    - The proposed chorus, sung in order, with the hook at the end of the first chorus
+  deviations:
+    - 127 seconds, not 30 (no length control in Flow Music, AAO gap 6)
+    - The first chorus ends at 27.6 s with no break after it, so a 30 s edit needs a fade or a cut on a beat
+    - "The invented verses make Sophie a criminal fixer ('fix the books', 'bury the smoking gun', 'make it all vanish'). That contradicts her as an advocate for defensible arguments, so only the first 30 s are usable."
+
+showrunner_review:
+  decision: null
+  notes: null

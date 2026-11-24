@@ -1,6 +1,6 @@
 # OP — opening title sequence
 
-**Status:** PROPOSED concept, song and shots; not generated.
+**Status:** PROPOSED concept, song and shots. **Theme song: three takes generated 2026-11-24, awaiting the showrunner's pick** (see "Theme takes" below). No shots generated yet.
 
 **Length:** 30 s for the pilot. Optionally a 60 s full-song version for YouTube. This matches a 5–8 minute episode: long enough to have a real song, short enough not to eat the runtime.
 
@@ -36,6 +36,18 @@ Better call Sophie. She'll tell you why.
 ```
 
 Generate several songs; the showrunner picks the theme. The chosen song then becomes the **theme music** reference for all later cues (a new decision to record in `spec/canon.md`).
+
+### Theme takes (2026-11-24)
+
+Prompts are in [production/prompts/op-opening-titles.md](../prompts/op-opening-titles.md). Each take has a generation log, and a 30 s listening preview next to it in `production/exports/demo-op-theme/` (local only). Flow Music ignored the 30-second request every time, so the TV edit is the first ~30 s of a longer song.
+
+| Take | Length | Tempo | First 30 s | Rest of the song | Log |
+| --- | --- | --- | --- | --- | --- |
+| v01 | 127 s | 117.5 BPM | 11 s intro, chorus 11.6–27.6 s; no break after it, needs a fade | two invented verses that make Sophie a criminal fixer ("bury the smoking gun"): not usable | [log](../generation-logs/demo-op-theme-v01.yaml) |
+| v02 | 63 s | 117.5 BPM | sung from 0.0 s, hook ends at 30.3 s | chorus repeats; no invented lyrics | [log](../generation-logs/demo-op-theme-v02.yaml) |
+| v03 | 66 s | 123 BPM | 15 s instrumental intro, chorus 15.4–30.3 s, "Ah ha!" and a natural break at ~31 s | one invented verse ("Sophie knows how to fix everything") | [log](../generation-logs/demo-op-theme-v03.yaml) |
+
+Agent's read (from transcripts and measurements, not by ear): **v03** fits the shot plan best, with its intro under the silent object shots and the hook landing on Sophie and the title. **v02** is the tightest 30 s with no invented lyrics. The OP's shot timings will be re-cut to the chosen take's beats.
 
 ## Technical pieces tested
 

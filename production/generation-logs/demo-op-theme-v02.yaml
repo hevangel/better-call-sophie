@@ -1,0 +1,46 @@
+# Generation log: OP opening titles, theme song, take v02.
+# Every value below was read from AAO output, ffprobe, ffmpeg, librosa or Whisper; nothing is guessed.
+id: demo-op-theme
+version: v02
+status: generated
+piece: production/demo/op-opening-titles.md
+
+tool: Google Flow Music (web, https://www.flowmusic.app/)
+model: null                  # Flow Music does not show a model name in AAO's output
+command: uv run aao web audio flow-music --prompt "<prompt>" --out production/exports/demo-op-theme --json   # run from external/any-agent-orchestrator
+prompt_source: 'production/prompts/op-opening-titles.md, section "demo-op-theme v02 and v03", verbatim'
+flow_music_session: https://www.flowmusic.app/session/9f9e33a4-74c8-4bad-8c38-149c0b3d1681
+generation_datetime: "2026-11-24T15:55:52-07:00"   # command started
+
+output:
+  original_filename: "Better Call Sophie (TV Theme).mp3"   # title chosen by Flow Music
+  local_path: production/exports/demo-op-theme/flow-music-audio-165edc81b88b/Better Call Sophie (TV Theme).mp3   # gitignored
+  working_copy: production/exports/demo-op-theme/demo-op-theme-v02.mp3   # identical bytes
+  listening_preview: production/exports/demo-op-theme/demo-op-theme-v02-first30s.mp3   # 0-30 s, 1.5 s fade out
+  sha256: 59EC6669F4062F1FF5816F6756CC21351926D56C2A706B7B69C3C04E78BBD53B
+  bytes: 1020441
+  duration_seconds: 62.869
+  integrated_loudness_lufs: -14.2
+  silence_below_minus45db: ["60.13-62.90"]   # ffmpeg silencedetect
+  tempo_bpm: 117.5              # librosa beat_track, first 40 s
+  quiet_gap_after_first_chorus: "about 32.5-33.5 s (RMS drops to -22/-23 dB from about -16)"
+
+checks:
+  whisper_small_en:
+    - "0.0-30.3 s: the chorus from the first second; hook 'Better call Sophie, she'll tell you why' at 23.3-30.3 s"
+    - "line 3 transcribed as 'Don't call a liar, the law's not the way' (Whisper may have misheard; listen)"
+    - "47.9-60.0 s: second half of the chorus repeated ('Don't call on Claudia...' is Whisper's reading)"
+    - "61.4-62.8 s: 'You' in the closing silence, no_speech_prob 0.88 (not a word)"
+
+agent_review:
+  matches:
+    - No invented lyrics; only the proposed chorus
+    - The first pass fits the 30 s TV edit almost exactly (0-30.3 s), ending on the hook
+  deviations:
+    - 63 seconds, not 30 (no length control in Flow Music, AAO gap 6)
+    - Vocals start at 0.0 s with no instrumental intro, so the first object shots play under singing
+    - Line 3 may be sung unclearly (Whisper heard "liar" and "way")
+
+showrunner_review:
+  decision: null
+  notes: null
