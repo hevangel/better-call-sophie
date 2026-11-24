@@ -2,7 +2,7 @@
 # Every value below was read from AAO output, ffprobe, ffmpeg, librosa or Whisper; nothing is guessed.
 id: demo-op-theme
 version: v03
-status: generated
+status: selected             # the OP theme, chosen by the showrunner 2026-11-24
 piece: production/demo/op-opening-titles.md
 
 tool: Google Flow Music (web, https://www.flowmusic.app/)
@@ -23,7 +23,11 @@ output:
   integrated_loudness_lufs: -14.7
   silence_below_minus45db: ["63.13-65.90"]   # ffmpeg silencedetect
   tempo_bpm: 123.0              # librosa beat_track, first 40 s
-  quiet_gap_after_first_chorus: "about 30.5-31.5 s (RMS drops to -25/-29/-33 dB)"
+  # Corrected 2026-11-24: an earlier version said "quiet gap at about 30.5-31.5 s"; that was an
+  # off-by-3-s reading of the RMS frames. There is no break after the chorus; the band plays on into the verse.
+  hook_break: "27.5-28.8 s, the accompaniment thins out under the sung 'Better call Sophie' (RMS about -25 to -40 dB, from about -15); full again from 28.9 s"
+  beat_grid: "123 BPM, beat about 0.49 s, bar about 1.95 s. Vocal phrases start every 2 bars, at 0.00, 4.02, 7.87, 11.70, 15.51, 19.34, 23.20, 27.00 and 30.81 s (librosa beats 7, 15, 23 ... 63, anchored on the vocal entries)"
+  song_ending: "final hit at about 61.86 s, decaying to silence by 63.1 s"
 
 checks:
   whisper_small_en:
@@ -35,11 +39,25 @@ checks:
 agent_review:
   matches:
     - The closest match to the proposed lyrics
-    - A 15 s instrumental intro under the silent object shots, the hook near 28 s, and a natural break at about 31 s, so it fits a 30-31 s edit with no fade
+    - A 15 s instrumental intro under the silent object shots, and the hook near 28 s over a thinned-out band
   deviations:
     - 66 seconds, not 30 (no length control in Flow Music, AAO gap 6)
+    - No natural ending after the first chorus, so the TV edit splices on the song's own final hit (tv_edit below)
     - The invented verse would need review before any 60 s version
 
 showrunner_review:
-  decision: null
-  notes: null
+  decision: approved          # 2026-11-24: "Use v03"
+  notes: The OP theme and the show's theme music reference.
+
+# Draft music edit for the OP, made with ffmpeg (traditional editing, no regeneration). Status: generated, not reviewed.
+tv_edit:
+  version: v01
+  local_path: production/exports/demo-op-theme/demo-op-theme-v03-tv-edit-v01.mp3   # gitignored
+  sha256: 3193B9723EE870367CDBD9B8F53CDCA92DBCBC93DCCB0ECDD6D422901BC15325
+  duration_seconds: 33.0
+  integrated_loudness_lufs: -15.2
+  recipe: 'ffmpeg -i demo-op-theme-v03.mp3 -filter_complex "[0:a]atrim=0:31.30,asetpts=PTS-STARTPTS[a];[0:a]atrim=start=61.86,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.03:c1=tri:c2=tri,atrim=0:33.0,afade=t=out:st=32.5:d=0.5[o]" -map "[o]" -c:a libmp3lame -q:a 2 demo-op-theme-v03-tv-edit-v01.mp3'
+  splice: "0-31.30 s (through 'Ah ha!', cut on beat 64) + the song's final hit from 61.86 s, 30 ms crossfade"
+  whisper_small_en:
+    - "15.6-30.3 s: the chorus, same as the source"
+    - "1.5-14.7 s: Whisper wrote 'Sophie the Pooh-Dee-Doo...' over the intro; the full-song pass heard nothing there, so it is probably scat or a hallucination: listen"

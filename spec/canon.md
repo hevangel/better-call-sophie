@@ -27,6 +27,7 @@
 - **Sophie's Flow character info text (APPROVED 2026-11-22):** see `assets/characters/sophie-goodman/flow-character.md`.
 - **Sophie's voice (APPROVED 2026-11-23):** Flow's built-in voice **Kore** ("Female, firm, mid pitch"), on her Flow character, with an approved voice description in its info text. Since 2026-11-24 it is the custom voice **"Sophie Goodman (Kore, v02)"**: base Kore plus the approved brisker performance text v02 (`assets/characters/sophie-goodman/flow-character.md`). See `assets/characters/sophie-goodman/flow-character.md`.
 - **Sophie's face (APPROVED 2026-11-23):** age-27 portrait v02 (`assets/characters/sophie-goodman/reference-front.webp`), now the image of her Flow character. It replaces the tutorial portrait, which read early thirties.
+- **Theme music (APPROVED 2026-11-24):** Flow Music take **demo-op-theme v03** (`production/generation-logs/demo-op-theme-v03.yaml`), an original surf-rock theme with a sung "Better call Sophie" hook. It is the OP theme and the reference for later cues. The lyrics are the proposed chorus in `production/demo/op-opening-titles.md`; the song's invented verse is not approved.
 
 ## PROPOSED — do not mistake for final canon
 
