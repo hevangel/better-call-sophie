@@ -1,0 +1,37 @@
+# OP opening titles — shot record
+
+Plan and timings: [production/demo/op-opening-titles.md](../../demo/op-opening-titles.md). Prompts: [production/prompts/op-opening-titles.md](../../prompts/op-opening-titles.md). First run: **2026-11-24**, one take per shot, all in the show project with Omni 1.2 Flash, 720p, 8 s, driven with playwright-cli as for D01.
+
+The agent may mark takes `generated` or `rejected`; only the showrunner sets `selected` or `final`.
+
+## Music
+
+| Take | Status | Length | Log |
+| --- | --- | --- | --- |
+| `demo-op-theme` v01 | generated (not chosen) | 127.3 s | [log](../../generation-logs/demo-op-theme-v01.yaml) |
+| `demo-op-theme` v02 | generated (not chosen) | 62.9 s | [log](../../generation-logs/demo-op-theme-v02.yaml) |
+| `demo-op-theme` v03 | **selected** (showrunner, 2026-11-24) | 65.9 s; TV edit v01 33.0 s | [log](../../generation-logs/demo-op-theme-v03.yaml) |
+
+## Shots
+
+The "Used" column is the part of each 8 s clip in rough cut v01 (24 fps; frames in brackets).
+
+| Shot | Take | Status | Flow name | Used | Agent notes | Log |
+| --- | --- | --- | --- | --- | --- | --- |
+| `demo-op-sh01` | v01 | generated | Chalk drawing curved line on cha… | 0.00–4.00 s [0–96] | Good macro chalk stroke and dust; dust turns to smoke-like curls after 6 s | [log](../../generation-logs/demo-op-sh01-v01.yaml) |
+| `demo-op-sh02` | v01 | generated | Hand hovering over toy train swi… | 1.00–4.88 s [24–117] | Burgundy sleeve and cream cuff right; a passenger coach, not a locomotive; the switch lever is unclear | [log](../../generation-logs/demo-op-sh02-v01.yaml) |
+| `demo-op-sh03` | v01 | generated | Brass scale balancing books | 0.00–3.83 s [0–92] | Law book vs. green paperback; small swing | [log](../../generation-logs/demo-op-sh03-v01.yaml) |
+| `demo-op-sh04` | v01 | generated | Albuquerque skyline timelapse at… | 0.50–4.29 s [12–103] | Sandia ridge turns pink; goes to night by 6 s | [log](../../generation-logs/demo-op-sh04-v01.yaml) |
+| `demo-op-sh05` | v01 | generated | Fingertip fanning business cards… | 0.00–3.83 s [0–92] | Cards fan in an arc; printing tiny and unreadable, as asked | [log](../../generation-logs/demo-op-sh05-v01.yaml) |
+| `demo-op-sh06` | v01 | generated | Marble bust of Socrates on bookc… | 1.50–5.38 s [36–129] | Light sweeps the bust; **book spines carry nearly readable garbled titles** | [log](../../generation-logs/demo-op-sh06-v01.yaml) |
+| `demo-op-sh07` | v01 | generated | Storefront sign lighting up | 0.50–4.29 s [12–103] | Matches the approved exterior; sign flickers on at 2.25–3.75 s, panel blank for the name in post | [log](../../generation-logs/demo-op-sh07-v01.yaml) |
+| `demo-op-sh08` | v01 | generated | Woman standing in office hallway | 5.21–7.13 s [125–171] | Sophie backlit in the doorway, turns to camera; face matches the reference; turns her whole body | [log](../../generation-logs/demo-op-sh08-v01.yaml) |
+| `demo-op-sh09` | v01 | generated | Camera pushes toward empty chair | 0.00–4.08 s [0–98], plus an 8% zoom in post | Office cam-a reproduced closely; Flow's push-in barely moves; small blurred disc on the chair at 3 s | [log](../../generation-logs/demo-op-sh09-v01.yaml) |
+
+Audio: every clip is quiet (−34.7 to −47.9 LUFS) and Whisper found no speech in any of them. The rough cut uses the music only.
+
+## Rough cut v01 (2026-11-24)
+
+`production/exports/demo-op-roughcut/demo-op-roughcut-v01.mp4` (gitignored), **33.0 s, 792 frames**, SHA-256 `F5F5DFAB7E41CF37B8CFA46F1AF2446D2D0BECD94F60D4D3B94D275A6A4D8D3C`. Each shot fills one slot of the [timing table](../../demo/op-opening-titles.md#concept-arguments-as-objects), so every cut lands on a two-bar phrase of theme v03. Sound: theme TV edit v01 only (clip audio muted). Video: ffmpeg trim and concat, libopenh264 8 Mb/s (this ffmpeg build has no libx264); shot 9 gets a slow 1.00→1.08 zoom with `zoompan` in place of Flow's push-in.
+
+Not in it yet: the storefront sign text (sh07) and the title card (sh09), both for post; no mix or loudness pass.

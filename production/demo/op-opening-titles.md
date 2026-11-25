@@ -1,6 +1,6 @@
 # OP — opening title sequence
 
-**Status:** PROPOSED concept and shots. **Theme song: take v03 selected by the showrunner (2026-11-24)**; the shot timings below are re-cut to its beats. Draft music edit v01 is made (not reviewed). No shots generated yet.
+**Status:** PROPOSED concept and shots. **Theme song: take v03 selected by the showrunner (2026-11-24)**; the shot timings below are re-cut to its beats. Draft music edit v01 is made (not reviewed). **All nine shots generated 2026-11-24 (one take each) and cut into rough cut v01**; see the [shot record](../shot-lists/demo/demo-op.md). No take is selected yet; the sign text and title card are still to be added in post.
 
 **Length:** about 30 s for the pilot; the draft music edit of v03 is **33.0 s** (see "Music edit" below). Optionally a 60 s full-song version for YouTube. This matches a 5–8 minute episode: long enough to have a real song, short enough not to eat the runtime.
 

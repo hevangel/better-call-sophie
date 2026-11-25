@@ -1,0 +1,62 @@
+# Generation log: OP opening titles, demo-op-sh02, take v01.
+# Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
+id: demo-op-sh02
+version: v01
+status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+piece: production/demo/op-opening-titles.md
+
+tool: Google Flow (web), video mode, Ingredients, Flow agent off
+model: "Omni 1.2 Flash"      # composer model picker at submit
+settings_shown_in_flow:      # radios read as checked just before submit; summary "Video · 720p · 8s crop_16_9 x1"
+  mode: Video
+  input: Ingredients
+  aspect_ratio: "16:9"
+  resolution: 720p
+  count: x1
+  duration: 8s               # from the summary; the panel has no duration control
+mentions_in_prompt:          # inserted with Flow's @ picker; each also became an ingredient
+  []   # object insert: described in words, no references
+prompt_source: 'production/prompts/op-opening-titles.md, section "demo-op-sh02 v01", verbatim'
+
+flow_project:
+  title: "Better Call Sophie - Flow Experiments"
+  id: c9df3f16-dbf1-459b-a447-b20fbd978552
+flow_media:
+  index_at_download: 1
+  name: "Hand hovering over toy train swi…"
+how_it_was_run: >-
+  Hand-driven with playwright-cli (session aao-web-gemini), because AAO cannot use a Flow character
+  or generate in a named project (hevangel/any-agent-orchestrator#9, gaps 1-2 in spec/flow-automation.md):
+  set the composer settings, type the prompt, insert each @ mention with Flow's asset picker, Start generation.
+  Downloaded with `uv run aao flow download c9df3f16-dbf1-459b-a447-b20fbd978552 1 --to production/exports/demo-op-sh02`.
+generation_datetime: "2026-11-24T17:11:21-07:00"   # Start generation clicked
+
+output:
+  original_filename: "Hand_hovering_over_toy_train_a5220a82.mp4"
+  local_path: "production/exports/demo-op-sh02/Hand_hovering_over_toy_train_a5220a82.mp4"   # gitignored
+  working_copy: production/exports/demo-op-sh02/demo-op-sh02-v01.mp4    # identical bytes
+  sha256: C8A426F41B029389992C5123A3900B8C96743F4C0431DDCF90B71C28F63AE4F6
+  bytes: 2669925
+  duration_seconds: 8.043
+  video: "h264 1280x720 24/1 fps"
+  audio: "aac 48000 Hz, 2 ch"
+  integrated_loudness_lufs: -38.3   # ffmpeg ebur128
+
+checks:
+  contact_sheet: production/exports/demo-op-sh02/demo-op-sh02-v01-sheet.jpg   # 1 frame per second
+  scripted_line: null   # silent shot
+  whisper: { model: small.en, word_match: null, note: "silent shot as asked: no speech segments; not listened to by a human yet" }
+
+agent_review:
+  matches:
+    - Vintage red-and-cream tin coach on a toy track on the walnut desk, green banker's lamp out of focus behind
+    - Hand in a deep burgundy sleeve with a cream cuff hovers near the junction; the coach takes one branch at the end
+  deviations:
+    - A single passenger coach, not a locomotive
+    - The switch lever is a small brass stick at the junction that does not read clearly as a switch
+    - The fingers touch the coach at about 4 s instead of only hovering
+
+showrunner_review:
+  decision: null
+  notes: null
+youtube_url: null

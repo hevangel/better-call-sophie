@@ -1,0 +1,60 @@
+# Generation log: OP opening titles, demo-op-sh01, take v01.
+# Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
+id: demo-op-sh01
+version: v01
+status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+piece: production/demo/op-opening-titles.md
+
+tool: Google Flow (web), video mode, Ingredients, Flow agent off
+model: "Omni 1.2 Flash"      # composer model picker at submit
+settings_shown_in_flow:      # radios read as checked just before submit; summary "Video · 720p · 8s crop_16_9 x1"
+  mode: Video
+  input: Ingredients
+  aspect_ratio: "16:9"
+  resolution: 720p
+  count: x1
+  duration: 8s               # from the summary; the panel has no duration control
+mentions_in_prompt:          # inserted with Flow's @ picker; each also became an ingredient
+  []   # object insert: described in words, no references
+prompt_source: 'production/prompts/op-opening-titles.md, section "demo-op-sh01 v01", verbatim'
+
+flow_project:
+  title: "Better Call Sophie - Flow Experiments"
+  id: c9df3f16-dbf1-459b-a447-b20fbd978552
+flow_media:
+  index_at_download: 1
+  name: "Chalk drawing curved line on cha…"
+how_it_was_run: >-
+  Hand-driven with playwright-cli (session aao-web-gemini), because AAO cannot use a Flow character
+  or generate in a named project (hevangel/any-agent-orchestrator#9, gaps 1-2 in spec/flow-automation.md):
+  set the composer settings, type the prompt, insert each @ mention with Flow's asset picker, Start generation.
+  Downloaded with `uv run aao flow download c9df3f16-dbf1-459b-a447-b20fbd978552 1 --to production/exports/demo-op-sh01`.
+generation_datetime: "2026-11-24T17:10:08-07:00"   # Start generation clicked
+
+output:
+  original_filename: "Chalk_drawing_curved_line_on_333d83a0.mp4"
+  local_path: "production/exports/demo-op-sh01/Chalk_drawing_curved_line_on_333d83a0.mp4"   # gitignored
+  working_copy: production/exports/demo-op-sh01/demo-op-sh01-v01.mp4    # identical bytes
+  sha256: EE66905787B4A88E78F91148D61A9704A3C5E6AFC2A841B7B823F264CBC4E368
+  bytes: 3926747
+  duration_seconds: 8.043
+  video: "h264 1280x720 24/1 fps"
+  audio: "aac 48000 Hz, 2 ch"
+  integrated_loudness_lufs: -34.7   # ffmpeg ebur128
+
+checks:
+  contact_sheet: production/exports/demo-op-sh01/demo-op-sh01-v01-sheet.jpg   # 1 frame per second
+  scripted_line: null   # silent shot
+  whisper: { model: small.en, word_match: null, note: "silent shot as asked: no speech segments; not listened to by a human yet" }
+
+agent_review:
+  matches:
+    - Extreme macro: white chalk drags one thick curved line across dark slate in a wooden frame, golden-hour light beam, chalk dust puffs
+    - Only fingers visible; no letters or symbols on the board
+  deviations:
+    - From about 6 s the dust rises in smoke-like curls and the chalk lifts off; use about 0-4 s
+
+showrunner_review:
+  decision: null
+  notes: null
+youtube_url: null
