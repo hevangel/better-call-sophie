@@ -42,4 +42,4 @@ agent_review:
 showrunner_review:
   decision: final             # 2026-11-24: "Yes. Final op"
   notes: The OP opening titles demo-op-v01 are final.
-youtube_url: null
+youtube_url: null           # upload text drafted in production/demo/op-youtube.md (PROPOSED)
