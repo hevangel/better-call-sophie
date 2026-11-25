@@ -65,4 +65,4 @@ Approved by the showrunner as final (2026-11-24, "Yes. Final op").
 
 ## Final v01 (2026-11-24)
 
-**The OP is FINAL:** `production/exports/demo-op-final/demo-op-v01.mp4`, **in Git LFS**, identical bytes to mix v01: **33.0 s, −13.8 LUFS, 1280x720, 24 fps**. Record: [demo-op-v01.yaml](../../generation-logs/demo-op-v01.yaml). Rebuild: the post scripts in each shot's log, the cut list above, then [scripts/op_mix.ps1](../../../scripts/op_mix.ps1). Not on YouTube yet.
+**The OP is FINAL:** `production/exports/demo-op-final/demo-op-v01.mp4`, **in Git LFS**, identical bytes to mix v01: **33.0 s, −13.8 LUFS, 1280x720, 24 fps**. Record: [demo-op-v01.yaml](../../generation-logs/demo-op-v01.yaml). Rebuild: the post scripts in each shot's log, the cut list above, then [scripts/op_mix.ps1](../../../scripts/op_mix.ps1). **Published** (2026-11-24): https://www.youtube.com/watch?v=bQwuwQ1YjkU, uploaded with youtube-mcp: private upload, then tags, category, not made for kids and the altered or synthetic content flag, then public; each step approved by the showrunner. Text: [op-youtube.md](../../demo/op-youtube.md).

@@ -1,6 +1,6 @@
 # OP — YouTube upload text
 
-**Status:** **PROPOSED** draft (2026-11-24), for uploading `production/exports/demo-op-final/demo-op-v01.mp4` (final, 33.0 s) to [@better-call-sophie](https://www.youtube.com/@better-call-sophie). Nothing is uploaded yet. Upload route: youtube-mcp through `scripts/youtube_mcp.py` (see [spec/flow-automation.md](../../spec/flow-automation.md#distribution)), each write previewed and approved by the showrunner, or by hand in YouTube Studio. After the upload, record the URL as `youtube_url` in [the OP record](../generation-logs/demo-op-v01.yaml).
+**Status:** **PUBLISHED** on 2026-11-24, public at https://www.youtube.com/watch?v=bQwuwQ1YjkU, with the text below unchanged. Originally a PROPOSED draft (2026-11-24), approved by the showrunner with visibility Public ("Yes. Public"). Uploaded with youtube-mcp through `scripts/youtube_mcp.py` (see [spec/flow-automation.md](../../spec/flow-automation.md#distribution)): private upload, then metadata and the altered-content flag, then public, each step previewed and approved by the showrunner. The URL and the steps are recorded in [the OP record](../generation-logs/demo-op-v01.yaml).
 
 Disclosures follow [spec/ai-creative-policy.md](../../spec/ai-creative-policy.md) and the README's rights notice, as for [D01](d01-youtube.md): AI-generated, made with human direction, unofficial fan work, no endorsement.
 
@@ -46,9 +46,5 @@ Better Call Sophie, AI-generated, AI video, Google Flow, Flow Music, opening tit
 - **Altered or synthetic content:** Yes. Sophie is a realistic AI-generated person, and the city and storefront are realistic AI-generated places, which YouTube asks creators to disclose.
 - **Audience:** No, it's not made for kids.
 - **Category and language:** Film & Animation; English (as for D01).
-- **Visibility:** PROPOSED **Public**, like D01: upload as private, set the metadata and the altered-content flag, then switch to public, so the video is never public without its disclosure. The showrunner decides at upload.
+- **Visibility: Public** (showrunner, 2026-11-24). Uploaded as private, then the metadata and the altered-content flag, then public, so the video was never public without its disclosure.
 
-## Decisions needed
-
-1. Approve or change the title, description and tags.
-2. Visibility: public (as D01), unlisted, or private.

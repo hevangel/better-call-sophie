@@ -1,6 +1,6 @@
 # OP — opening title sequence
 
-**Status:** **FINAL** (showrunner, 2026-11-24): `demo-op-v01`, 33.0 s, in Git LFS ([record](../generation-logs/demo-op-v01.yaml), [shot record](../shot-lists/demo/demo-op.md)). Theme song take v03 selected and recorded in canon; the nine shots, the sign lettering and the title card below are what was made. The 60 s full-song version is not made.
+**Status:** **FINAL** (showrunner, 2026-11-24): `demo-op-v01`, 33.0 s, in Git LFS and [on YouTube](https://www.youtube.com/watch?v=bQwuwQ1YjkU) ([record](../generation-logs/demo-op-v01.yaml), [shot record](../shot-lists/demo/demo-op.md)). Theme song take v03 selected and recorded in canon; the nine shots, the sign lettering and the title card below are what was made. The 60 s full-song version is not made.
 
 **Length:** about 30 s for the pilot; the draft music edit of v03 is **33.0 s** (see "Music edit" below). Optionally a 60 s full-song version for YouTube. This matches a 5–8 minute episode: long enough to have a real song, short enough not to eat the runtime.
 
