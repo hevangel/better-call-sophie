@@ -11,6 +11,15 @@ Usage (from the repo root):
         assets/locations/sophie-office/office-exterior-dusk.webp OUT.mp4 [--sophie-at 2.1]
 
 --sophie-at is when (seconds into the card) "SOPHIE" lands, to meet the sung "Sophie!".
+
+The plate may also be a video clip (used for the OP title card over demo-op-sh09):
+
+    uv run --no-project --with pillow python scripts/end_card.py \
+        production/exports/demo-op-sh09/demo-op-sh09-v01.mp4 OUT.mp4 \
+        --duration 4.08 --sophie-at 2.37 --push 0.08 --title-only
+
+--plate-start skips into the clip, --push sets the slow push-in (fraction of zoom over the
+card), and --title-only leaves out the phone number and the fine print.
 Default fonts are Windows system fonts (Segoe UI Black Italic, Bookman Old Style Bold Italic,
 Georgia Italic); check their license before any commercial release, or pass open fonts.
 """
@@ -101,20 +110,37 @@ def main() -> None:
     ap.add_argument("--font-title", default="C:/Windows/Fonts/BOOKOSBI.TTF")
     ap.add_argument("--font-serif", default="C:/Windows/Fonts/georgiai.ttf")
     ap.add_argument("--still", type=float, help="also save the frame at this time as OUT.png")
+    ap.add_argument("--push", type=float, default=0.035, help="push-in over the card, as extra zoom (0.035 = 3.5%%)")
+    ap.add_argument("--plate-start", type=float, default=0.0, help="for a video plate: seconds to skip into the clip")
+    ap.add_argument("--title-only", action="store_true", help="only BETTER CALL SOPHIE and the swoosh (no phone, no fine print)")
     a = ap.parse_args()
     W, H = (int(v) for v in a.size.split("x"))
+    n = round(a.duration * a.fps)
 
-    plate = Image.open(a.plate).convert("RGB")
-    s = max(W / plate.width, H / plate.height) * 1.06  # room for the push-in
-    plate = plate.resize((round(plate.width * s), round(plate.height * s)), Image.LANCZOS)
-    plate = ImageEnhance.Brightness(plate).enhance(0.62)
-    # Darken the sky for the title and the lot for the small print.
-    grad = Image.new("L", (1, plate.height))
-    for y in range(plate.height):
-        u = y / plate.height
+    def prepare(img: Image.Image) -> Image.Image:
+        s = max(W / img.width, H / img.height) * 1.06  # room for the push-in
+        img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
+        img = ImageEnhance.Brightness(img).enhance(0.62)
+        # Darken the top for the title and the bottom for the small print.
+        shade = Image.new("RGB", img.size, (8, 6, 14))
+        return Image.composite(shade, img, grad.resize(img.size))
+
+    grad = Image.new("L", (1, 720))
+    for y in range(720):
+        u = y / 720
         grad.putpixel((0, y), round(150 * max(0.0, 1 - u / 0.45) ** 1.5 + 170 * max(0.0, (u - 0.72) / 0.28) ** 1.5))
-    shade = Image.new("RGB", plate.size, (8, 6, 14))
-    plate = Image.composite(shade, plate, grad.resize(plate.size))
+
+    if a.plate.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv"):
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-ss", str(a.plate_start), "-i", str(a.plate), "-frames:v", str(n),
+             "-vf", f"fps={a.fps},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+            check=True, capture_output=True).stdout
+        size = W * H * 3
+        plates = [prepare(Image.frombytes("RGB", (W, H), raw[i:i + size])) for i in range(0, len(raw) - size + 1, size)]
+        if len(plates) < n:
+            plates += [plates[-1]] * (n - len(plates))  # hold the last frame if the clip is short
+    else:
+        plates = [prepare(Image.open(a.plate).convert("RGB"))] * n
 
     f1 = ImageFont.truetype(a.font_sans, 84)
     f2 = ImageFont.truetype(a.font_title, 176)
@@ -133,10 +159,10 @@ def main() -> None:
          "-c:v", "libopenh264", "-b:v", "8M", "-pix_fmt", "yuv420p", str(a.out)],
         stdin=subprocess.PIPE,
     )
-    n = round(a.duration * a.fps)
     for i in range(n):
         t = i / a.fps
-        z = 1.0 + 0.035 * (t / a.duration)  # slow push-in
+        plate = plates[i]
+        z = 1.0 + a.push * (t / a.duration)  # slow push-in
         cw = plate.width / 1.06 / z
         ch = cw * H / W
         left = (plate.width - cw) / 2
@@ -153,10 +179,11 @@ def main() -> None:
         if k > 0:
             part = sw.crop((0, 0, max(1, round(sw.width * k)), sw.height))
             frame.alpha_composite(part, (round(cx - sw.width / 2 + 40), round(ysw - sw.height / 2)))
-        k = ramp(t, a.sophie_at + 0.5, 0.4)
-        paste_alpha(frame, t3, (cx, y3 + 12 * (1 - k)), k)
-        k = ramp(t, a.sophie_at + 1.0, 0.4)
-        paste_alpha(frame, t4, (cx, y4), k)
+        if not a.title_only:
+            k = ramp(t, a.sophie_at + 0.5, 0.4)
+            paste_alpha(frame, t3, (cx, y3 + 12 * (1 - k)), k)
+            k = ramp(t, a.sophie_at + 1.0, 0.4)
+            paste_alpha(frame, t4, (cx, y4), k)
         rgb = frame.convert("RGB")
         if a.still is not None and i == round(a.still * a.fps):
             rgb.save(a.out.with_suffix(".png"))

@@ -101,7 +101,7 @@ For each shot:
 5. **Log:** write a `production/generation-logs/<id>-vNN.yaml` record with the actual settings shown in Flow, never guessed ones, plus the check results and any uploaded YouTube link.
 6. **Status:** the agent may set a take to `generated` or `rejected`. Only the showrunner sets `selected` or `final`.
 
-Project-owned helpers so far: [scripts/check_lines.py](../scripts/check_lines.py) (Whisper line check, step 4) and [scripts/chalk_overlay.py](../scripts/chalk_overlay.py) (text on a surface, in post). Whisper runs from the submodule with `uv run --no-project --with ./external/whisper`; on Windows its model download can fail with an OpenSSL error, so fetch the model file with curl (see the script's docstring).
+Project-owned helpers so far: [scripts/check_lines.py](../scripts/check_lines.py) (Whisper line check, step 4) [scripts/chalk_overlay.py](../scripts/chalk_overlay.py) (text on a surface, in post), [scripts/sign_overlay.py](../scripts/sign_overlay.py) (lettering on a lit sign that flickers with it), [scripts/spot_cleanup.py](../scripts/spot_cleanup.py) (painting out a brief generation glitch) and [scripts/end_card.py](../scripts/end_card.py) (title lettering over a still or video plate). Whisper runs from the submodule with `uv run --no-project --with ./external/whisper`; on Windows its model download can fail with an OpenSSL error, so fetch the model file with curl (see the script's docstring).
 
 ## Distribution
 

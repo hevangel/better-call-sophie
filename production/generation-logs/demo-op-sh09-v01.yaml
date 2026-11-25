@@ -2,7 +2,7 @@
 # Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
 id: demo-op-sh09
 version: v01
-status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+status: selected             # accepted by the showrunner for the OP, 2026-11-24
 piece: production/demo/op-opening-titles.md
 
 tool: Google Flow (web), video mode, Ingredients, Flow agent off
@@ -35,6 +35,7 @@ output:
   original_filename: "Camera_pushes_toward_empty_chair_25d8b341.mp4"
   local_path: "production/exports/demo-op-sh09/Camera_pushes_toward_empty_chair_25d8b341.mp4"   # gitignored
   working_copy: production/exports/demo-op-sh09/demo-op-sh09-v01.mp4    # identical bytes
+  git_lfs: committed           # golden version (showrunner-selected), 2026-11-24; LFS object ID = the sha256 below
   sha256: 5E0B16D97261504F3BD2A6EA65CE4F1FD3C76651DC5AC27965994A78467AA846
   bytes: 3487212
   duration_seconds: 8.043
@@ -57,6 +58,29 @@ agent_review:
     - A blurred foreground chair at the right edge, as in the reference
 
 showrunner_review:
-  decision: null
-  notes: null
+  decision: approved          # 2026-11-24: "Accept all, add titles"
+  notes: Accepted for the OP with the deviations listed above.
 youtube_url: null
+
+# Post-production (traditional tools only, 2026-11-24): glitch cleanup and the title card.
+post:
+  cleanup:
+    tool: scripts/spot_cleanup.py (OpenCV Telea inpainting)
+    command: >-
+      uv run --no-project --with opencv-python --with numpy python scripts/spot_cleanup.py
+      production/exports/demo-op-sh09/demo-op-sh09-v01.mp4 production/exports/demo-op-sh09/demo-op-sh09-v01-clean.mp4
+      --center 340,558 --radius 26 --search 20 --threshold 2.5 --range 2.9,4.0
+    result: "the pale disc on the wingback (frames 74-92, 3.08-3.83 s, near x 328-345, y 554-566) painted out; a faint trace remains at about 3.88 s, hidden by the title darkening"
+    output: production/exports/demo-op-sh09/demo-op-sh09-v01-clean.mp4   # local
+    sha256: 86022231087AA96D01C47B5085B6ABA7D1C48425BC4095483947EA5641C17DC9
+  title_card:
+    tool: scripts/end_card.py (Pillow, ffmpeg), the D01 end-card lettering over a video plate
+    command: >-
+      uv run --no-project --with pillow python scripts/end_card.py
+      production/exports/demo-op-sh09/demo-op-sh09-v01-clean.mp4 production/exports/demo-op-sh09/demo-op-sh09-v01-title.mp4
+      --duration 4.08 --sophie-at 2.37 --push 0.08 --title-only --still 3.5
+    lettering: '"BETTER CALL" white Segoe UI Black Italic slides in at 0.2-0.7 s; "SOPHIE" gold Bookman Old Style Bold Italic lands at 2.37 s, on the song''s final hit (31.30 s in the OP); gold swoosh wipes in at 2.37-2.77 s'
+    plate: first 4.08 s of the cleaned clip, darkened as in D01, with an 8% push-in in place of Flow's
+    output: production/exports/demo-op-sh09/demo-op-sh09-v01-title.mp4   # local; still at 3.5 s: demo-op-sh09-v01-title.png
+    sha256: A24C070B385624EF53409C2DB3506447AD9D348EDEA0A870DA2714495E7BB211
+    font_license: Windows system fonts; check their terms before any commercial release

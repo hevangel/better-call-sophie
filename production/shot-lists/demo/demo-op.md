@@ -18,15 +18,15 @@ The "Used" column is the part of each 8 s clip in rough cut v01 (24 fps; frames 
 
 | Shot | Take | Status | Flow name | Used | Agent notes | Log |
 | --- | --- | --- | --- | --- | --- | --- |
-| `demo-op-sh01` | v01 | generated | Chalk drawing curved line on cha… | 0.00–4.00 s [0–96] | Good macro chalk stroke and dust; dust turns to smoke-like curls after 6 s | [log](../../generation-logs/demo-op-sh01-v01.yaml) |
-| `demo-op-sh02` | v01 | generated | Hand hovering over toy train swi… | 1.00–4.88 s [24–117] | Burgundy sleeve and cream cuff right; a passenger coach, not a locomotive; the switch lever is unclear | [log](../../generation-logs/demo-op-sh02-v01.yaml) |
-| `demo-op-sh03` | v01 | generated | Brass scale balancing books | 0.00–3.83 s [0–92] | Law book vs. green paperback; small swing | [log](../../generation-logs/demo-op-sh03-v01.yaml) |
-| `demo-op-sh04` | v01 | generated | Albuquerque skyline timelapse at… | 0.50–4.29 s [12–103] | Sandia ridge turns pink; goes to night by 6 s | [log](../../generation-logs/demo-op-sh04-v01.yaml) |
-| `demo-op-sh05` | v01 | generated | Fingertip fanning business cards… | 0.00–3.83 s [0–92] | Cards fan in an arc; printing tiny and unreadable, as asked | [log](../../generation-logs/demo-op-sh05-v01.yaml) |
-| `demo-op-sh06` | v01 | generated | Marble bust of Socrates on bookc… | 1.50–5.38 s [36–129] | Light sweeps the bust; **book spines carry nearly readable garbled titles** | [log](../../generation-logs/demo-op-sh06-v01.yaml) |
-| `demo-op-sh07` | v01 | generated | Storefront sign lighting up | 0.50–4.29 s [12–103] | Matches the approved exterior; sign flickers on at 2.25–3.75 s, panel blank for the name in post | [log](../../generation-logs/demo-op-sh07-v01.yaml) |
-| `demo-op-sh08` | v01 | generated | Woman standing in office hallway | 5.21–7.13 s [125–171] | Sophie backlit in the doorway, turns to camera; face matches the reference; turns her whole body | [log](../../generation-logs/demo-op-sh08-v01.yaml) |
-| `demo-op-sh09` | v01 | generated | Camera pushes toward empty chair | 0.00–4.08 s [0–98], plus an 8% zoom in post | Office cam-a reproduced closely; Flow's push-in barely moves; small blurred disc on the chair at 3 s | [log](../../generation-logs/demo-op-sh09-v01.yaml) |
+| `demo-op-sh01` | v01 | **selected** (showrunner, 2026-11-24) | Chalk drawing curved line on cha… | 0.00–4.00 s [0–96] | Good macro chalk stroke and dust; dust turns to smoke-like curls after 6 s | [log](../../generation-logs/demo-op-sh01-v01.yaml) |
+| `demo-op-sh02` | v01 | **selected** (showrunner, 2026-11-24) | Hand hovering over toy train swi… | 1.00–4.88 s [24–117] | Burgundy sleeve and cream cuff right; a passenger coach, not a locomotive; the switch lever is unclear | [log](../../generation-logs/demo-op-sh02-v01.yaml) |
+| `demo-op-sh03` | v01 | **selected** (showrunner, 2026-11-24) | Brass scale balancing books | 0.00–3.83 s [0–92] | Law book vs. green paperback; small swing | [log](../../generation-logs/demo-op-sh03-v01.yaml) |
+| `demo-op-sh04` | v01 | **selected** (showrunner, 2026-11-24) | Albuquerque skyline timelapse at… | 0.50–4.29 s [12–103] | Sandia ridge turns pink; goes to night by 6 s | [log](../../generation-logs/demo-op-sh04-v01.yaml) |
+| `demo-op-sh05` | v01 | **selected** (showrunner, 2026-11-24) | Fingertip fanning business cards… | 0.00–3.83 s [0–92] | Cards fan in an arc; printing tiny and unreadable, as asked | [log](../../generation-logs/demo-op-sh05-v01.yaml) |
+| `demo-op-sh06` | v01 | **selected** (showrunner, 2026-11-24) | Marble bust of Socrates on bookc… | 1.50–5.38 s [36–129] | Light sweeps the bust; **book spines carry nearly readable garbled titles** | [log](../../generation-logs/demo-op-sh06-v01.yaml) |
+| `demo-op-sh07` | v01 | **selected** (showrunner, 2026-11-24) | Storefront sign lighting up | 0.50–4.29 s [12–103] | Matches the approved exterior; sign flickers on at 2.25–3.75 s, panel blank for the name in post | [log](../../generation-logs/demo-op-sh07-v01.yaml) |
+| `demo-op-sh08` | v01 | **selected** (showrunner, 2026-11-24) | Woman standing in office hallway | 5.21–7.13 s [125–171] | Sophie backlit in the doorway, turns to camera; face matches the reference; turns her whole body | [log](../../generation-logs/demo-op-sh08-v01.yaml) |
+| `demo-op-sh09` | v01 | **selected** (showrunner, 2026-11-24) | Camera pushes toward empty chair | 0.00–4.08 s [0–98], plus an 8% zoom in post | Office cam-a reproduced closely; Flow's push-in barely moves; small blurred disc on the chair at 3 s | [log](../../generation-logs/demo-op-sh09-v01.yaml) |
 
 Audio: every clip is quiet (−34.7 to −47.9 LUFS) and Whisper found no speech in any of them. The rough cut uses the music only.
 
@@ -34,4 +34,17 @@ Audio: every clip is quiet (−34.7 to −47.9 LUFS) and Whisper found no speech
 
 `production/exports/demo-op-roughcut/demo-op-roughcut-v01.mp4` (gitignored), **33.0 s, 792 frames**, SHA-256 `F5F5DFAB7E41CF37B8CFA46F1AF2446D2D0BECD94F60D4D3B94D275A6A4D8D3C`. Each shot fills one slot of the [timing table](../../demo/op-opening-titles.md#concept-arguments-as-objects), so every cut lands on a two-bar phrase of theme v03. Sound: theme TV edit v01 only (clip audio muted). Video: ffmpeg trim and concat, libopenh264 8 Mb/s (this ffmpeg build has no libx264); shot 9 gets a slow 1.00→1.08 zoom with `zoompan` in place of Flow's push-in.
 
-Not in it yet: the storefront sign text (sh07) and the title card (sh09), both for post; no mix or loudness pass.
+Not in it: the storefront sign text (sh07) and the title card (sh09); no mix or loudness pass.
+
+**All nine takes are selected** (showrunner, 2026-11-24: "Accept all, add titles") and committed with Git LFS as golden versions (`<shot>-v01.mp4` beside each shot's exports).
+
+## Titles in post (2026-11-24)
+
+Traditional tools only ([production-pipeline.md](../../../spec/production-pipeline.md#post-production-text-and-graphics)); commands and checksums are in each shot's log.
+
+- **Storefront sign (sh07):** [scripts/sign_overlay.py](../../../scripts/sign_overlay.py) letters the blank panel: "BETTER CALL SOPHIE" in burgundy on the yellow face (the poster's two typefaces) and 505-555-0148 on the red band. The letters are tracked to the panel (0.2 px drift) and dim with its measured brightness, so they flicker on with the sign.
+- **Title card (sh09):** first a cleanup: [scripts/spot_cleanup.py](../../../scripts/spot_cleanup.py) paints out the pale disc Flow left on the wingback chair (3.08–3.83 s). Then [scripts/end_card.py](../../../scripts/end_card.py), now able to use a video plate, draws the D01 title lettering: "BETTER CALL" slides in, "SOPHIE" and the swoosh land at 2.37 s, on the song's final hit, over an 8% push-in. No phone number or fine print.
+
+## Rough cut v02 (2026-11-24)
+
+`production/exports/demo-op-roughcut/demo-op-roughcut-v02.mp4`, **33.0 s, 792 frames, −15.3 LUFS** (the music edit as is; no loudness pass yet), SHA-256 `CC6A42124C8A8234D4733C040C0468A3076BA6047E5B7FB7764916CF6098D820`, **in Git LFS** as the current cut. As v01, with shot 7 replaced by the lettered sign and shot 9 by the title card (which carries its own push-in). Not reviewed by the showrunner yet.

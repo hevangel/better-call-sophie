@@ -2,7 +2,7 @@
 # Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
 id: demo-op-sh08
 version: v01
-status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+status: selected             # accepted by the showrunner for the OP, 2026-11-24
 piece: production/demo/op-opening-titles.md
 
 tool: Google Flow (web), video mode, Ingredients, Flow agent off
@@ -36,6 +36,7 @@ output:
   original_filename: "Woman_standing_in_office_hallway_c3976091.mp4"
   local_path: "production/exports/demo-op-sh08/Woman_standing_in_office_hallway_c3976091.mp4"   # gitignored
   working_copy: production/exports/demo-op-sh08/demo-op-sh08-v01.mp4    # identical bytes
+  git_lfs: committed           # golden version (showrunner-selected), 2026-11-24; LFS object ID = the sha256 below
   sha256: D0D7475276E125235DA45490DF29E353F16B742C12B7150721444E3A57274EF7
   bytes: 2364364
   duration_seconds: 8.043
@@ -58,6 +59,6 @@ agent_review:
     - The turn takes about 5-7 s and the slot is 1.93 s, so the edit uses part of it or speeds it up
 
 showrunner_review:
-  decision: null
-  notes: null
+  decision: approved          # 2026-11-24: "Accept all, add titles"
+  notes: Accepted for the OP with the deviations listed above.
 youtube_url: null

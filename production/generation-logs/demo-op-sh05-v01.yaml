@@ -2,7 +2,7 @@
 # Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
 id: demo-op-sh05
 version: v01
-status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+status: selected             # accepted by the showrunner for the OP, 2026-11-24
 piece: production/demo/op-opening-titles.md
 
 tool: Google Flow (web), video mode, Ingredients, Flow agent off
@@ -35,6 +35,7 @@ output:
   original_filename: "Fingertip_fanning_business_cards…_7782c051.mp4"
   local_path: "production/exports/demo-op-sh05/Fingertip_fanning_business_cards…_7782c051.mp4"   # gitignored
   working_copy: production/exports/demo-op-sh05/demo-op-sh05-v01.mp4    # identical bytes
+  git_lfs: committed           # golden version (showrunner-selected), 2026-11-24; LFS object ID = the sha256 below
   sha256: 27259DB1C082050B0BB9DA963659E431084A7E99F1AF1F35A3C4E7FE2CBC4C12
   bytes: 3313158
   duration_seconds: 8.043
@@ -57,6 +58,6 @@ agent_review:
     - Not slow motion; the fan is complete by about 3 s
 
 showrunner_review:
-  decision: null
-  notes: null
+  decision: approved          # 2026-11-24: "Accept all, add titles"
+  notes: Accepted for the OP with the deviations listed above.
 youtube_url: null

@@ -2,7 +2,7 @@
 # Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
 id: demo-op-sh04
 version: v01
-status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+status: selected             # accepted by the showrunner for the OP, 2026-11-24
 piece: production/demo/op-opening-titles.md
 
 tool: Google Flow (web), video mode, Ingredients, Flow agent off
@@ -35,6 +35,7 @@ output:
   original_filename: "Albuquerque_skyline_timelapse_at…_2d4d0811.mp4"
   local_path: "production/exports/demo-op-sh04/Albuquerque_skyline_timelapse_at…_2d4d0811.mp4"   # gitignored
   working_copy: production/exports/demo-op-sh04/demo-op-sh04-v01.mp4    # identical bytes
+  git_lfs: committed           # golden version (showrunner-selected), 2026-11-24; LFS object ID = the sha256 below
   sha256: 8B4FD534910C040721BA29376DE62E5EFCBF32EE1FFCEB80D63C34FF4765221A
   bytes: 5326036
   duration_seconds: 8.043
@@ -56,6 +57,6 @@ agent_review:
     - A few blank roadside billboards
 
 showrunner_review:
-  decision: null
-  notes: null
+  decision: approved          # 2026-11-24: "Accept all, add titles"
+  notes: Accepted for the OP with the deviations listed above.
 youtube_url: null

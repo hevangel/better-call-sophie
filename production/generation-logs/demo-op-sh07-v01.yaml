@@ -2,7 +2,7 @@
 # Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
 id: demo-op-sh07
 version: v01
-status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+status: selected             # accepted by the showrunner for the OP, 2026-11-24
 piece: production/demo/op-opening-titles.md
 
 tool: Google Flow (web), video mode, Ingredients, Flow agent off
@@ -35,6 +35,7 @@ output:
   original_filename: "Storefront_sign_lighting_up_e033848c.mp4"
   local_path: "production/exports/demo-op-sh07/Storefront_sign_lighting_up_e033848c.mp4"   # gitignored
   working_copy: production/exports/demo-op-sh07/demo-op-sh07-v01.mp4    # identical bytes
+  git_lfs: committed           # golden version (showrunner-selected), 2026-11-24; LFS object ID = the sha256 below
   sha256: 4144539952651364B0F53801C6CC6F77D0C8F5F2E64970E385369B2B227F744A
   bytes: 2378249
   duration_seconds: 8.043
@@ -56,6 +57,20 @@ agent_review:
     - Framed a little wider than the reference
 
 showrunner_review:
-  decision: null
-  notes: null
+  decision: approved          # 2026-11-24: "Accept all, add titles"
+  notes: Accepted for the OP with the deviations listed above.
 youtube_url: null
+
+# Post-production (traditional tools only, 2026-11-24): the sign lettering.
+post:
+  tool: scripts/sign_overlay.py (Pillow lettering, OpenCV tracking from scripts/chalk_overlay.py, ffmpeg)
+  command: >-
+    uv run --no-project --with opencv-python --with numpy --with pillow python scripts/sign_overlay.py
+    production/exports/demo-op-sh07/demo-op-sh07-v01.mp4 production/exports/demo-op-sh07/demo-op-sh07-v01-sign.mp4
+    --ref-time 5.0 --face 440,213,785,200,785,250,440,260 --band 440,260,785,250,785,267,440,276
+    --report production/exports/demo-op-sh07/demo-op-sh07-v01-sign.json
+  lettering: '"BETTER CALL" (Segoe UI Black Italic) and "SOPHIE" (Bookman Old Style Bold Italic) in deep burgundy on the yellow face; "505-555-0148" (fictional 555 number, as in D01) in warm yellow on the red band'
+  result: "192 frames; panel brightness 109-207 (letters dim with it, so they flicker on with the sign); max corner drift 0.2 px"
+  output: production/exports/demo-op-sh07/demo-op-sh07-v01-sign.mp4   # local
+  sha256: 6875F01251F00A2758055091648E173B9CC6C8D91CD71D497C530D5F636197C1
+  font_license: Windows system fonts; check their terms before any commercial release

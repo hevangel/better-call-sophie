@@ -2,7 +2,7 @@
 # Every value below was read from Flow, AAO, ffprobe, ffmpeg or Whisper; nothing is guessed.
 id: demo-op-sh02
 version: v01
-status: generated            # agent may set generated/rejected; only the showrunner sets selected/final
+status: selected             # accepted by the showrunner for the OP, 2026-11-24
 piece: production/demo/op-opening-titles.md
 
 tool: Google Flow (web), video mode, Ingredients, Flow agent off
@@ -35,6 +35,7 @@ output:
   original_filename: "Hand_hovering_over_toy_train_a5220a82.mp4"
   local_path: "production/exports/demo-op-sh02/Hand_hovering_over_toy_train_a5220a82.mp4"   # gitignored
   working_copy: production/exports/demo-op-sh02/demo-op-sh02-v01.mp4    # identical bytes
+  git_lfs: committed           # golden version (showrunner-selected), 2026-11-24; LFS object ID = the sha256 below
   sha256: C8A426F41B029389992C5123A3900B8C96743F4C0431DDCF90B71C28F63AE4F6
   bytes: 2669925
   duration_seconds: 8.043
@@ -57,6 +58,6 @@ agent_review:
     - The fingers touch the coach at about 4 s instead of only hovering
 
 showrunner_review:
-  decision: null
-  notes: null
+  decision: approved          # 2026-11-24: "Accept all, add titles"
+  notes: Accepted for the OP with the deviations listed above.
 youtube_url: null
