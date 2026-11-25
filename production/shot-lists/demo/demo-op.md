@@ -47,4 +47,18 @@ Traditional tools only ([production-pipeline.md](../../../spec/production-pipeli
 
 ## Rough cut v02 (2026-11-24)
 
-`production/exports/demo-op-roughcut/demo-op-roughcut-v02.mp4`, **33.0 s, 792 frames, −15.3 LUFS** (the music edit as is; no loudness pass yet), SHA-256 `CC6A42124C8A8234D4733C040C0468A3076BA6047E5B7FB7764916CF6098D820`, **in Git LFS** as the current cut. As v01, with shot 7 replaced by the lettered sign and shot 9 by the title card (which carries its own push-in). Not reviewed by the showrunner yet.
+`production/exports/demo-op-roughcut/demo-op-roughcut-v02.mp4`, **33.0 s, 792 frames, −15.3 LUFS** (the music edit as is; no loudness pass yet), SHA-256 `CC6A42124C8A8234D4733C040C0468A3076BA6047E5B7FB7764916CF6098D820`, **kept in Git LFS until the mix replaced it as the current cut (its LFS object stays in history). As v01, with shot 7 replaced by the lettered sign and shot 9 by the title card (which carries its own push-in).
+
+**Picture lock:** rough cut v02, approved by the showrunner on 2026-11-24 ("Lock it, do the mix").
+
+## Mix v01 (2026-11-24)
+
+`production/exports/demo-op-mix/demo-op-mix-v01.mp4`, **in Git LFS** as the current cut. **33.0 s, −13.8 LUFS integrated, true peak −1.4 dBFS, loudness range 2.0 LU**; SHA-256 `21F7F80EF46E3864715A5475CA68860D0E0CE0A49515896FCBA49BDED40AB4AC`. Made with [scripts/op_mix.ps1](../../../scripts/op_mix.ps1):
+
+- Picture: rough cut v02, copied without re-encoding (the video stream's MD5 matches v02's).
+- Music: theme v03 TV edit v01, as is.
+- Effects: each shot's own Flow sound, cut to the same frames as the picture with 10 ms fades, lifted 8 dB. It sits roughly 15–20 dB under the music (the clips measured −34 to −48 LUFS in their slots): chalk scrape, train clicks, the sign's buzz.
+- Master: ffmpeg `loudnorm` to −14 LUFS, true peak −1.5 dB (one pass; it landed 0.2 dB hot and 0.1 dB over the peak target).
+- Whisper on the mix: the chorus comes through clearly over the effects ("Somebody says that you've done something wrong" ... "Better call Sophie" at 26.7–28.3 s, "She'll tell you why"). In the intro it also wrote "The Law of the Why" at 4.2–6.1 s, which may be a sung ad-lib in the song or a Whisper error: listen.
+
+Not reviewed by the showrunner yet; not listened to by a human.
