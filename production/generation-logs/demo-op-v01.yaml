@@ -1,0 +1,45 @@
+# Record: OP opening titles, the finished sequence, version v01.
+# Assembled in post with traditional tools; no AI generation in this step. Values read from the tools' output.
+id: demo-op
+version: v01
+status: final                # approved as final by the showrunner, 2026-11-24
+piece: production/demo/op-opening-titles.md
+shot_record: production/shot-lists/demo/demo-op.md
+
+sources:
+  music: production/generation-logs/demo-op-theme-v03.yaml   # theme v03, TV edit v01 (33.0 s)
+  shots: [demo-op-sh01-v01, demo-op-sh02-v01, demo-op-sh03-v01, demo-op-sh04-v01, demo-op-sh05-v01,
+          demo-op-sh06-v01, demo-op-sh07-v01, demo-op-sh08-v01, demo-op-sh09-v01]   # all selected 2026-11-24; logs in production/generation-logs/
+  post: sh07 lettered with scripts/sign_overlay.py; sh09 cleaned with scripts/spot_cleanup.py and titled with scripts/end_card.py (commands in those logs)
+picture: rough cut v02, picture-locked by the showrunner 2026-11-24 ("Lock it, do the mix"); cut list in the shot record
+mix:
+  command: ./scripts/op_mix.ps1 -Out production/exports/demo-op-mix/demo-op-mix-v01.mp4
+  description: the theme edit, plus each shot's own Flow sound lifted 8 dB under it; loudnorm -14 LUFS, true peak -1.5 dB; picture copied from rough cut v02 without re-encoding
+
+output:
+  final: production/exports/demo-op-final/demo-op-v01.mp4   # identical bytes to mix v01
+  git_lfs: committed           # golden version (final), 2026-11-24; LFS object ID = this sha256
+  sha256: 21F7F80EF46E3864715A5475CA68860D0E0CE0A49515896FCBA49BDED40AB4AC
+  bytes: 22841572
+  duration_seconds: 33.0
+  video: "h264 1280x720 24 fps, 792 frames"
+  audio: "aac 48000 Hz, 192 kb/s"
+  integrated_loudness_lufs: -13.8
+  true_peak_dbfs: -1.4
+  loudness_range_lu: 2.0
+  contact_sheet: production/exports/demo-op-final/demo-op-v01-sheet.jpg
+
+agent_review:
+  matches:
+    - Every cut lands on a two-bar phrase of theme v03; the title's "SOPHIE" lands on the song's final hit
+    - All readable text (sign, title) drawn from fonts in post, in the poster's typefaces and colors
+    - The chorus is clear over the effects (Whisper)
+  deviations:
+    - 33.0 s, not the planned 30 s (the song's phrasing; see the music edit)
+    - Shot 6's book spines carry nearly readable garbled titles (accepted by the showrunner)
+    - Whisper heard "The Law of the Why" at 4.2-6.1 s in the intro; not checked by ear
+
+showrunner_review:
+  decision: final             # 2026-11-24: "Yes. Final op"
+  notes: The OP opening titles demo-op-v01 are final.
+youtube_url: null

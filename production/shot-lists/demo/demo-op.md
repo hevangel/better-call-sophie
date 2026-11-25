@@ -53,7 +53,7 @@ Traditional tools only ([production-pipeline.md](../../../spec/production-pipeli
 
 ## Mix v01 (2026-11-24)
 
-`production/exports/demo-op-mix/demo-op-mix-v01.mp4`, **in Git LFS** as the current cut. **33.0 s, −13.8 LUFS integrated, true peak −1.4 dBFS, loudness range 2.0 LU**; SHA-256 `21F7F80EF46E3864715A5475CA68860D0E0CE0A49515896FCBA49BDED40AB4AC`. Made with [scripts/op_mix.ps1](../../../scripts/op_mix.ps1):
+`production/exports/demo-op-mix/demo-op-mix-v01.mp4` (local; it was in Git LFS until the final replaced it). **33.0 s, −13.8 LUFS integrated, true peak −1.4 dBFS, loudness range 2.0 LU**; SHA-256 `21F7F80EF46E3864715A5475CA68860D0E0CE0A49515896FCBA49BDED40AB4AC`. Made with [scripts/op_mix.ps1](../../../scripts/op_mix.ps1):
 
 - Picture: rough cut v02, copied without re-encoding (the video stream's MD5 matches v02's).
 - Music: theme v03 TV edit v01, as is.
@@ -61,4 +61,8 @@ Traditional tools only ([production-pipeline.md](../../../spec/production-pipeli
 - Master: ffmpeg `loudnorm` to −14 LUFS, true peak −1.5 dB (one pass; it landed 0.2 dB hot and 0.1 dB over the peak target).
 - Whisper on the mix: the chorus comes through clearly over the effects ("Somebody says that you've done something wrong" ... "Better call Sophie" at 26.7–28.3 s, "She'll tell you why"). In the intro it also wrote "The Law of the Why" at 4.2–6.1 s, which may be a sung ad-lib in the song or a Whisper error: listen.
 
-Not reviewed by the showrunner yet; not listened to by a human.
+Approved by the showrunner as final (2026-11-24, "Yes. Final op").
+
+## Final v01 (2026-11-24)
+
+**The OP is FINAL:** `production/exports/demo-op-final/demo-op-v01.mp4`, **in Git LFS**, identical bytes to mix v01: **33.0 s, −13.8 LUFS, 1280x720, 24 fps**. Record: [demo-op-v01.yaml](../../generation-logs/demo-op-v01.yaml). Rebuild: the post scripts in each shot's log, the cut list above, then [scripts/op_mix.ps1](../../../scripts/op_mix.ps1). Not on YouTube yet.
