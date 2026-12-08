@@ -235,8 +235,8 @@ The other 16 voices are listed as male: Achird, Algenib, Algieba, Alnilam, Charo
 
 | Character | Needed for | Look anchor |
 | --- | --- | --- |
-| The Client (tech executive) | Consultation (T1) and hearing (T3) tests; the commercial's one-shot cameo needs no reference | Man in his late forties, navy suit, pale blue shirt, tired expression |
+| The Client (tech executive) | Consultation (T1) and hearing (T3) tests; the commercial's one-shot cameo needs no reference. Record: [the-client](../the-client/README.md) | Man in his late forties, navy suit, pale blue shirt, tired expression |
 | Daniel Park | Walk-and-talk test | Korean American, about 30, AI engineer/marketer, casual blazer, sneakers, tablet |
-| Integrity Index panelist | Hearing test | Woman in her fifties, gray bob, charcoal suit, reading glasses |
+| Integrity Index Chair | Hearing test (T3); speaks in two shots. Record: [integrity-index-chair](../integrity-index-chair/README.md) | Woman of about 55, silver-gray bob, charcoal suit, dark reading glasses |
 
 Use original fictional people only, never real actors' likenesses. Each one gets a record like this file once it is created in Flow.

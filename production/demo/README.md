@@ -12,7 +12,7 @@
 | **OP** | Opening title sequence with theme song | 30 s (60 s full version optional) | [op-opening-titles.md](op-opening-titles.md) |
 | **T1** | The Consultation — two-person dialogue | ~45 s | [t1-consultation.md](t1-consultation.md) |
 | **T2** | Walk and Talk — movement, interior → exterior | ~40 s | [t2-walk-and-talk.md](t2-walk-and-talk.md) |
-| **T3** | The Hearing — group scene, long argument | ~55 s | [t3-hearing.md](t3-hearing.md) |
+| **T3** | The Hearing — group scene, long argument | ~45 s | [t3-hearing.md](t3-hearing.md) (plan refined 2026-12-08, not generated; [shot record](../shot-lists/demo/demo-t3.md)) |
 | **T4** | After Hours — night lighting, voice-over, screen insert | ~40 s | [t4-after-hours.md](t4-after-hours.md) |
 
 ## What each piece proves
